@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Footer } from '../components/Footer';
+import { HeroTimeline } from '../components/HeroTimeline';
 import { ProjectRow, linkClass } from '../components/ProjectRow';
 import { SectionHeading } from '../components/SectionHeading';
 import { projectById } from '../projects';
@@ -21,8 +22,8 @@ const AllLink: React.FC<{ to: string; children: React.ReactNode }> = ({ to, chil
 export const HubPage: React.FC = () => (
   <>
     {/* Type-only hero for now (the ROC figure was removed); the headline gets a wider column */}
-    <section className="page-x pt-22">
-      <div className="min-w-0 max-w-[860px]">
+    <section className="page-x pt-22 xl:flex xl:items-start xl:justify-between xl:gap-16">
+      <div className="min-w-0 max-w-[860px] xl:flex-1">
         <p className="mt-0 mb-7 text-sm text-muted">B.Tech in Data Science and AI, IIIT Naya Raipur, 2026</p>
         <h1 className="m-0 font-heading text-[clamp(36px,5vw,58px)] leading-[1.22] font-medium">
           I build data tools and ML projects, and I report the results as they are
@@ -34,6 +35,10 @@ export const HubPage: React.FC = () => (
           {/* Plain anchor, not a router Link (would client-route the PDF into the SPA); download attr forces a file download instead of the browser PDF viewer */}
           <a href={PERSONAL_INFO.resumeUrl} download="Vardaan-Bajaj-Resume.pdf" className="inline-block py-2.5">Résumé</a>
         </p>
+      </div>
+      {/* xl:mt-13 = height of the date line above the H1, so the timeline top-aligns with the H1 */}
+      <div className="mt-14 xl:mt-13 xl:w-[380px] xl:shrink-0">
+        <HeroTimeline />
       </div>
     </section>
 
