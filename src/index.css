@@ -45,7 +45,7 @@
   /* Project thumbnail width; source images are 600px wide, so 520px is the sharp limit */
   --thumb-w: clamp(300px, 32vw, 520px);
   /* Hero timeline column from xl */
-  --timeline-w: clamp(420px, 34vw, 600px);
+  --timeline-w: clamp(480px, 38vw, 640px);
 }
 
 :root {
@@ -115,6 +115,113 @@
 /* Hairline underline drawn with an inset shadow, as in the tile */
 @utility underline-inset {
   box-shadow: inset 0 -1px 0 currentColor;
+}
+
+/* Hero timeline (HeroTimeline). Base: single-sided, below 640px. From 640px two-sided; from 1280px it
+   fills the hero text column. The min heights, --tl-top and --tl-bottom are mirrored in HeroTimeline.tsx
+   (label spacing): change both together. */
+.timeline {
+  --tl-height: 560px;
+  --tl-axis: 12px; /* axis distance from the left edge */
+  --tl-top: 32px; /* room for the year tick */
+  --tl-bottom: 104px; /* room for the oldest label under the axis */
+  --tl-lead: 32px; /* axis to label, two-sided */
+  position: relative;
+  height: var(--tl-height);
+}
+
+.timeline-tick {
+  position: absolute;
+  top: 0;
+  left: max(0px, calc(var(--tl-axis) - 2ch));
+  line-height: 1.35;
+}
+
+.timeline-plot {
+  position: absolute;
+  inset: var(--tl-top) 0 var(--tl-bottom);
+}
+
+.timeline-axis {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--tl-axis);
+  width: 1px;
+}
+
+.timeline-entry {
+  --y: var(--y-one);
+  --lead: var(--lead-one);
+}
+
+.timeline-bar,
+.timeline-dot {
+  position: absolute;
+  left: var(--tl-axis);
+  translate: calc(0.5px - 50%) 0;
+}
+
+.timeline-bar {
+  width: 6px;
+}
+
+.timeline-dot {
+  top: calc(var(--a) - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+/* From the mark down to the middle of the label's date line; the extra 1px keeps a level leader drawable */
+.timeline-leader {
+  position: absolute;
+  overflow: visible;
+  top: calc(var(--a) - 0.5px);
+  height: calc(var(--y) - var(--a) + var(--drop) + 1px);
+  left: calc(var(--tl-axis) + 5px);
+  width: calc(var(--lead) - 11px);
+}
+
+.timeline-label {
+  position: absolute;
+  top: calc(var(--y) + var(--drop) - 0.675 * var(--text-date));
+  left: calc(var(--tl-axis) + var(--lead));
+  right: 0;
+}
+
+@media (min-width: 640px) {
+  .timeline {
+    --tl-height: 520px;
+    --tl-axis: 45%;
+  }
+
+  .timeline-entry {
+    --y: var(--y-two);
+    --lead: var(--tl-lead);
+  }
+
+  .timeline-entry[data-side="left"] .timeline-leader {
+    left: auto;
+    right: calc(100% - var(--tl-axis) + 4px);
+    scale: -1 1;
+  }
+
+  .timeline-entry[data-side="left"] .timeline-label {
+    left: 0;
+    right: calc(100% - var(--tl-axis) + var(--lead));
+    text-align: right;
+  }
+}
+
+@media (min-width: 1280px) {
+  .timeline {
+    --tl-min-height: 440px;
+    --tl-axis: 40%;
+    height: auto;
+    min-height: var(--tl-min-height);
+    flex: 1 0 auto;
+  }
 }
 
 /* Contents list on case-study pages (ContentsRail). Below 1100px only the closed <details> shows;

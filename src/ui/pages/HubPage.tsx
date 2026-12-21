@@ -22,22 +22,22 @@ const AllLink: React.FC<{ to: string; children: React.ReactNode }> = ({ to, chil
 export const HubPage: React.FC = () => (
   <>
     {/* Type-only hero for now (the ROC figure was removed); the headline gets a wider column */}
-    <section className="page-x pt-22 xl:flex xl:items-start xl:justify-between xl:gap-16">
-      <div className="min-w-0 max-w-[860px] xl:flex-1">
+    <section className="page-x pt-22 xl:flex xl:items-stretch xl:justify-between xl:gap-10">
+      <div className="min-w-0 max-w-[860px] xl:flex xl:flex-1 xl:flex-col">
         <p className="mt-0 mb-7 text-sm text-muted">B.Tech in Data Science and AI, IIIT Naya Raipur, 2026</p>
         <h1 className="m-0 font-heading text-[clamp(36px,5vw,58px)] leading-[1.22] font-medium">
           I build data tools and ML projects, and I report the results as they are
         </h1>
         <p className="mt-8 mb-0 max-w-[520px] text-base text-muted">Open to opportunities in machine learning and software.</p>
-        <p className="mt-9 mb-0 flex flex-wrap gap-x-9 text-[17px]">
+        {/* From xl the buttons sit at the column bottom, level with the end of the timeline */}
+        <p className="mt-9 mb-0 flex flex-wrap gap-x-9 text-[17px] xl:mt-auto xl:pt-9">
           <a href="#work" className={linkClass}>See selected work</a>
           <Link to="/contact" className="inline-block py-2.5">Get in touch</Link>
           {/* Plain anchor, not a router Link (would client-route the PDF into the SPA); download attr forces a file download instead of the browser PDF viewer */}
           <a href={PERSONAL_INFO.resumeUrl} download="Vardaan-Bajaj-Resume.pdf" className="inline-block py-2.5">Résumé</a>
         </p>
       </div>
-      {/* xl:mt-13 = height of the date line above the H1, so the timeline top-aligns with the H1 */}
-      <div className="mt-14 xl:mt-13 xl:w-(--timeline-w) xl:shrink-0">
+      <div className="mt-14 max-w-[720px] xl:mt-0 xl:flex xl:w-(--timeline-w) xl:max-w-none xl:shrink-0 xl:flex-col">
         <HeroTimeline />
       </div>
     </section>

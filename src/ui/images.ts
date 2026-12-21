@@ -10,9 +10,7 @@ export const IMAGES = {
   datavistaDataQuality: { src: '/images/projects/datavista-data-quality.webp', width: 1600, height: 1000 },
   datavistaPivot: { src: '/images/projects/datavista-pivot.webp', width: 1600, height: 1000 },
   datavistaDashboard: { src: '/images/projects/datavista-dashboard-light.webp', width: 1600, height: 528 },
-  // Row thumbnails, made with ImageMagick: 600 px wide (2x of the 300px slot). Neuro and attrition are
-  // 600x376; DataVista is 600x300, cropped to end below the Rows and Columns cards.
-  datavistaThumb: { src: '/images/projects/datavista-thumb.webp', width: 600, height: 300 },
+  // Row thumbnails, made with ImageMagick: 600x376 (2x of the 300px slot). DataVista's row uses datavistaOverview.
   neuroThumb: { src: '/images/projects/neuroinsight-thumb.webp', width: 600, height: 376 },
   attritionThumb: { src: '/images/projects/attrition-thumb.webp', width: 600, height: 376 },
 } as const;

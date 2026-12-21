@@ -17,8 +17,8 @@ export interface ProjectEntry {
 export const PROJECTS: ProjectEntry[] = [
   {
     id: 'datavista',
-    image: IMAGES.datavistaThumb,
-    alt: 'DataVista overview screen showing the row and column counts',
+    image: IMAGES.datavistaOverview,
+    alt: 'DataVista overview of a Play Store dataset: row and column counts, an insights panel and the numeric-columns table',
     title: 'DataVista',
     summary: 'Browser-only analytics. Import a CSV or Excel file, clean it, explore it and pivot it, with no backend.',
     facts: '1,746 unit tests and 80 end-to-end tests · 11 AI providers · MIT licence',
