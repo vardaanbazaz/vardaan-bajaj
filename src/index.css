@@ -46,6 +46,9 @@
   --thumb-w: clamp(300px, 32vw, 520px);
   /* Hero timeline column from xl */
   --timeline-w: clamp(480px, 38vw, 640px);
+  /* Home FactPanel max width, and its gap from the text column from 1024px */
+  --panel-w: 480px;
+  --panel-gap: clamp(32px, 4vw, 72px);
 }
 
 :root {
@@ -61,7 +64,7 @@
   --color-muted: #51504C;
   --color-link: #A4573B;
   --color-link-hover: #7A3E29;
-  --color-hairline: #D5D2C9;
+  --color-hairline: #9F9884;
   --color-rule: #7A786F;
   --color-frame: #A9A599;
   --frame-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
