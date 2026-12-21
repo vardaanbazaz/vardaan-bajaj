@@ -2,7 +2,7 @@ import React from 'react';
 import { Footer } from '../components/Footer';
 import { MAP_DATA } from '../../data/manuscript_config';
 
-const roles = MAP_DATA.experience.flatMap((node) => node.roles);
+const roles = MAP_DATA.experience.flatMap((node) => node.roles.map((role) => ({ ...role, id: node.id })));
 
 export const ExperiencePage: React.FC = () => (
   <>
@@ -12,7 +12,7 @@ export const ExperiencePage: React.FC = () => (
       </h1>
       <ul className="mt-12 mb-0 max-w-[720px] list-none p-0">
         {roles.map((role) => (
-          <li key={`${role.org}-${role.year}`} className="border-b border-hairline py-12">
+          <li key={role.id} id={role.id} className="border-b border-hairline py-12">
             <h2 className="m-0 font-heading text-[26px] leading-[1.35] font-medium">{role.title}</h2>
             <p className="mt-2.5 mb-0 text-[15px] text-muted">
               {role.org} · {role.type} · {role.year}

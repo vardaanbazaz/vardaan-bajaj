@@ -8,6 +8,8 @@ export interface ProjectEntry {
   title: string;
   summary: string;
   facts: string;
+  // one plain sentence on the project's limitations; omitted when nothing certain can be said
+  limitations?: string;
   // First link is the main one. internal: client-side route; otherwise a plain external link
   actions: { label: string; href: string; internal?: boolean }[];
 }
@@ -32,7 +34,8 @@ export const PROJECTS: ProjectEntry[] = [
     title: 'NeuroInsight AI',
     summary:
       'Telling Parkinson’s voice recordings from healthy ones, with cross-validation grouped by subject so no person appears in both training and test.',
-    facts: 'One engineered index, VIC, scores 0.833 mean AUC against 0.734 for the raw 22 features, but it compresses its ingredients (parent features 0.834)',
+    facts: 'One engineered index, VIC, scores 0.833 mean AUC against 0.734 for the raw 22 features',
+    limitations: 'No classifier clearly beats always predicting the majority class (accuracy 0.756), and VIC only matches its three parent features. Research only, not diagnostic.',
     actions: [{ label: 'Read the case study', href: '/projects/neuroinsight-ai', internal: true }],
   },
   {
@@ -41,7 +44,8 @@ export const PROJECTS: ProjectEntry[] = [
     alt: 'SHAP summary plot for the attrition model, dots coloured from teal for low feature values to clay for high',
     title: 'Employee Attrition Analysis',
     summary: 'Four models on IBM’s fictional HR data, chosen on cross-validated PR-AUC and explained with SHAP.',
-    facts: 'XGBoost and Logistic Regression tie on the selection metric, and the case study shows why that matters',
+    facts: '1,470 rows · stratified 5-fold CV, with SMOTENC applied inside each training fold',
+    limitations: 'XGBoost ties Logistic Regression on PR-AUC (0.578 vs 0.577) but recalls only 0.268 of the 71 test leavers (0.535 for Logistic Regression). SHAP shows associations, not causes.',
     actions: [{ label: 'Read the case study', href: '/projects/employee-attrition-analysis', internal: true }],
   },
 ];
