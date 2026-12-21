@@ -12,7 +12,7 @@ export const ProjectRow: React.FC<{ project: ProjectEntry; headingLevel?: 'h2' |
   headingLevel: Heading = 'h3',
   priority = false,
 }) => {
-  const { image, alt, title, summary, facts, notShown, actions } = project;
+  const { image, alt, title, summary, facts, limitations, actions } = project;
 
   return (
     <article className="flex flex-wrap items-start gap-x-14 gap-y-7 border-b border-hairline py-12">
@@ -33,8 +33,8 @@ export const ProjectRow: React.FC<{ project: ProjectEntry; headingLevel?: 'h2' |
         <Heading className="m-0 font-heading text-[30px] leading-[1.3] font-medium">{title}</Heading>
         <p className="mt-2.5 mb-0 text-body">{summary}</p>
         <p className="mt-3.5 mb-0 text-[15px] text-muted">{facts}</p>
-        {notShown && (
-          <p className="mt-2.5 mb-0 text-[15px] text-body"><span className="text-muted">What this did not show: </span>{notShown}</p>
+        {limitations && (
+          <p className="mt-2.5 mb-0 text-[15px] text-body"><span className="text-muted">Limitations: </span>{limitations}</p>
         )}
         <p className="mt-3 mb-0 flex flex-wrap gap-x-9 text-base">
           {actions.map((action) =>

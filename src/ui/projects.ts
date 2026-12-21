@@ -8,8 +8,8 @@ export interface ProjectEntry {
   title: string;
   summary: string;
   facts: string;
-  // one plain line on what the project did not show; omitted when nothing certain can be said
-  notShown?: string;
+  // one plain sentence on the project's limitations; omitted when nothing certain can be said
+  limitations?: string;
   // First link is the main one. internal: client-side route; otherwise a plain external link
   actions: { label: string; href: string; internal?: boolean }[];
 }
@@ -35,7 +35,7 @@ export const PROJECTS: ProjectEntry[] = [
     summary:
       'Telling Parkinson’s voice recordings from healthy ones, with cross-validation grouped by subject so no person appears in both training and test.',
     facts: 'One engineered index, VIC, scores 0.833 mean AUC against 0.734 for the raw 22 features',
-    notShown: 'No model clearly beats the majority baseline (accuracy 0.756, F1 0.860), and VIC matches its three parent features (0.834) rather than adding signal. Research only, not diagnostic.',
+    limitations: 'No classifier clearly beats always predicting the majority class (accuracy 0.756), and VIC only matches its three parent features. Research only, not diagnostic.',
     actions: [{ label: 'Read the case study', href: '/projects/neuroinsight-ai', internal: true }],
   },
   {
@@ -45,7 +45,7 @@ export const PROJECTS: ProjectEntry[] = [
     title: 'Employee Attrition Analysis',
     summary: 'Four models on IBM’s fictional HR data, chosen on cross-validated PR-AUC and explained with SHAP.',
     facts: '1,470 rows · stratified 5-fold CV, with SMOTENC applied inside each training fold',
-    notShown: 'XGBoost and Logistic Regression tie on cross-validated PR-AUC (0.578 vs 0.577). On the 71 test leavers, XGBoost recalls 0.268 and Logistic Regression 0.535. SHAP shows associations, not causes.',
+    limitations: 'XGBoost ties Logistic Regression on PR-AUC (0.578 vs 0.577) but recalls only 0.268 of the 71 test leavers (0.535 for Logistic Regression). SHAP shows associations, not causes.',
     actions: [{ label: 'Read the case study', href: '/projects/employee-attrition-analysis', internal: true }],
   },
 ];
