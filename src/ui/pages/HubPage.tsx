@@ -28,7 +28,7 @@ export const HubPage: React.FC = () => (
           I build data tools and ML projects, and I report the results as they are
         </h1>
         <p className="mt-8 mb-0 max-w-[520px] text-lg text-body">
-          I like thinking things through, sometimes from my own imagination, and sometimes about how existing work could be made more durable, efficient or better.
+          Each project here says what it did not show, next to what it did.
         </p>
         <p className="mt-4 mb-0 max-w-[520px] text-base text-muted">Open to opportunities in machine learning and software.</p>
         <p className="mt-9 mb-0 flex flex-wrap gap-x-9 text-[17px]">
