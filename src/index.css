@@ -8,7 +8,7 @@
   --color-bg: #1F1D1A;
   --color-text: #E7E3D8;
   --color-body: #CFCABD;
-  --color-muted: #9A968A;
+  --color-muted: #B5B1A5;
   --color-link: #C97F5F;
   --color-link-hover: #E0A184;
   --color-hairline: #3A3733;
@@ -25,6 +25,25 @@
   --text-sm--line-height: 1.7;
   --text-base--line-height: 1.7;
   --text-lg--line-height: 1.7;
+
+  /* Fluid type. Each floor holds at every width; the cap is reached around 1300-1700px.
+     Utilities: text-support, text-date, text-name (body copy uses --text-prose via `body`). */
+  /* Paragraphs and project summaries */
+  --text-prose: clamp(17px, 0.45vw + 14px, 20px);
+  /* Supporting lines: facts, header nav, footer, timeline detail. Floor 15px */
+  --text-support: clamp(15px, 0.3vw + 13.5px, 17px);
+  /* Mono dates. Floor 13px */
+  --text-date: clamp(13px, 0.2vw + 11.5px, 15px);
+  /* Names and entry titles. Floor 15px (kept at 16px) */
+  --text-name: clamp(16px, 0.3vw + 14.5px, 18px);
+
+  /* Layout knobs, tune in the preview */
+  /* Widest the page content box gets */
+  --content-max: 1600px;
+  /* Vertical padding of each project row, and the default gap above the footer is twice this */
+  --section-gap: clamp(24px, 3vw, 36px);
+  /* Project thumbnail width; source images are 600px wide, so 520px is the sharp limit */
+  --thumb-w: clamp(300px, 32vw, 520px);
 }
 
 :root {
@@ -37,7 +56,7 @@
   --color-bg: #F1F0EB;
   --color-text: #2B2A27;
   --color-body: #2B2A27;
-  --color-muted: #6B6A64;
+  --color-muted: #51504C;
   --color-link: #A4573B;
   --color-link-hover: #7A3E29;
   --color-hairline: #D5D2C9;
@@ -54,7 +73,7 @@
     background-color: var(--color-bg);
     color: var(--color-text);
     font-family: var(--font-sans);
-    font-size: 17px;
+    font-size: var(--text-prose);
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
     overflow-wrap: break-word;
@@ -318,9 +337,9 @@
     gap: 4px;
   }
 
-  /* At a zoom bound: still readable (0.75 keeps text at 5:1 or better on the backdrop in both themes) */
+  /* At a zoom bound: still readable (0.85 keeps text at 7:1 or better on the backdrop in both themes) */
   .figure-dialog-zoom button[aria-disabled="true"] {
-    opacity: 0.75;
+    opacity: 0.85;
     cursor: default;
   }
 

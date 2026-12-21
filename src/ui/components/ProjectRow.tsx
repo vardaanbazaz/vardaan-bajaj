@@ -15,8 +15,8 @@ export const ProjectRow: React.FC<{ project: ProjectEntry; headingLevel?: 'h2' |
   const { image, alt, title, summary, facts, limitations, actions } = project;
 
   return (
-    <article className="flex flex-wrap items-start gap-x-14 gap-y-7 border-b border-hairline py-12">
-      {/* Purpose-cropped thumbnail, 600px wide (2x of the 300px slot), shown whole: no object-cover */}
+    <article className="flex flex-wrap items-start gap-x-14 gap-y-7 border-b border-hairline py-(--section-gap)">
+      {/* Purpose-cropped thumbnail, 600px wide (sharp up to --thumb-w, max 520px), shown whole: no object-cover */}
       <div className="frame w-fit max-w-full flex-none">
         <img
           src={image.src}
@@ -26,15 +26,15 @@ export const ProjectRow: React.FC<{ project: ProjectEntry; headingLevel?: 'h2' |
           loading={priority ? 'eager' : 'lazy'}
           fetchPriority={priority ? 'high' : undefined}
           decoding="async"
-          className="block h-auto w-[300px] max-w-full"
+          className="block h-auto w-(--thumb-w) max-w-full"
         />
       </div>
       <div className="min-w-0 max-w-[600px] flex-[1_1_360px]">
         <Heading className="m-0 font-heading text-[30px] leading-[1.3] font-medium">{title}</Heading>
         <p className="mt-2.5 mb-0 text-body">{summary}</p>
-        <p className="mt-3.5 mb-0 text-[15px] text-muted">{facts}</p>
+        <p className="mt-3.5 mb-0 text-support text-muted">{facts}</p>
         {limitations && (
-          <p className="mt-2.5 mb-0 text-[15px] text-body"><span className="text-muted">Limitations: </span>{limitations}</p>
+          <p className="mt-2.5 mb-0 text-support text-body"><span className="text-muted">Limitations: </span>{limitations}</p>
         )}
         <p className="mt-3 mb-0 flex flex-wrap gap-x-9 text-base">
           {actions.map((action) =>

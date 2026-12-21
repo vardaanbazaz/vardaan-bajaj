@@ -54,8 +54,8 @@ export const HeroTimeline: React.FC = () => {
         const detailId = `hero-timeline-detail-${i}`;
         const heading = (
           <>
-            <span className="block font-mono text-xs text-muted">{entry.date}</span>
-            <span className="block text-base text-text">{entry.title}</span>
+            <span className="block font-mono text-date text-muted">{entry.date}</span>
+            <span className="block text-name text-text">{entry.title}</span>
           </>
         );
         return (
@@ -75,7 +75,7 @@ export const HeroTimeline: React.FC = () => {
             <div id={detailId} className={isActive ? '' : 'sr-only [@media(hover:none)]:not-sr-only'}>
               <div className="relative pb-2">
                 <span aria-hidden="true" className="absolute top-[0.85em] -left-6 w-4 border-t border-hairline" />
-                <p className="m-0 line-clamp-2 text-[14px] text-muted">{entry.detail}</p>
+                <p className="m-0 line-clamp-2 text-support text-muted">{entry.detail}</p>
               </div>
             </div>
           </li>
