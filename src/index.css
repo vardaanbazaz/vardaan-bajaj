@@ -44,6 +44,8 @@
   --section-gap: clamp(24px, 3vw, 36px);
   /* Project thumbnail width; source images are 600px wide, so 520px is the sharp limit */
   --thumb-w: clamp(300px, 32vw, 520px);
+  /* Hero timeline column from xl */
+  --timeline-w: clamp(420px, 34vw, 600px);
 }
 
 :root {

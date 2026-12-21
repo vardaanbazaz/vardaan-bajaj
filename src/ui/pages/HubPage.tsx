@@ -37,7 +37,7 @@ export const HubPage: React.FC = () => (
         </p>
       </div>
       {/* xl:mt-13 = height of the date line above the H1, so the timeline top-aligns with the H1 */}
-      <div className="mt-14 xl:mt-13 xl:w-[380px] xl:shrink-0">
+      <div className="mt-14 xl:mt-13 xl:w-(--timeline-w) xl:shrink-0">
         <HeroTimeline />
       </div>
     </section>
