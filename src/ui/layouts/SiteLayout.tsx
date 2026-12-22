@@ -11,9 +11,8 @@ export const SiteLayout: React.FC = () => {
     // No background colour here: body paints it (index.css) and the root canvas takes it
     // from body, so overscroll matches.
     <div className="min-h-screen text-text">
-      {/* Capped so wide screens do not stretch the layout: the content box inside the page-x
-          gutters (120px left, 72px right at full width) is at most 1200px, centred. */}
-      <div className="mx-auto max-w-[1392px]">
+      {/* Capped so wide screens do not stretch the layout: --content-max (index.css), centred. */}
+      <div className="mx-auto max-w-(--content-max)">
         <Header />
         <main>
           {/* Keyed by path so an error on one page does not stick after navigating away */}

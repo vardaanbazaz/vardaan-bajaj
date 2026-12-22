@@ -13,28 +13,32 @@ export const Header: React.FC = () => {
   const { pathname } = useLocation();
 
   return (
-    <header className="page-x flex flex-wrap items-baseline justify-between gap-x-10 gap-y-2 pt-9">
-      <Link to="/" className="py-2.5 font-heading text-[22px] font-semibold">
+    // Below lg: name and toggle share row 1, the nav wraps deliberately on row 2. From lg: one row.
+    <header className="page-x flex flex-wrap items-center justify-between gap-x-6 pt-9 lg:flex-nowrap">
+      <Link to="/" className="order-1 py-2.5 font-heading text-[22px] font-semibold">
         Vardaan Bajaj
       </Link>
-      <div className="flex flex-wrap items-center gap-x-6">
-        <nav aria-label="Primary" className="flex flex-wrap gap-x-9 text-[15px] text-muted">
-          {NAV_ITEMS.map((item) => {
-            const active = item.isActive(pathname);
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                aria-current={active ? 'page' : undefined}
-                className={`inline-block py-2.5 ${active ? 'text-text underline-inset' : ''}`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
+      <div className="order-2 lg:order-3 lg:ml-6">
         <ThemeToggle />
       </div>
+      <nav
+        aria-label="Primary"
+        className="order-3 flex w-full flex-wrap gap-x-6 text-support text-muted sm:gap-x-9 lg:order-2 lg:ml-auto lg:w-auto"
+      >
+        {NAV_ITEMS.map((item) => {
+          const active = item.isActive(pathname);
+          return (
+            <Link
+              key={item.to}
+              to={item.to}
+              aria-current={active ? 'page' : undefined}
+              className={`inline-block py-2.5 ${active ? 'text-text underline-inset' : ''}`}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
+      </nav>
     </header>
   );
 };

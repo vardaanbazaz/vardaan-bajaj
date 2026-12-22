@@ -10,13 +10,13 @@ interface FooterProps {
   className?: string;
 }
 
-export const Footer: React.FC<FooterProps> = ({ left, showLinks = true, className = 'mt-22' }) => (
+export const Footer: React.FC<FooterProps> = ({ left, showLinks = true, className = 'mt-[calc(var(--section-gap)*2)]' }) => (
   <footer
-    className={`page-x flex flex-wrap justify-between gap-x-12 gap-y-4 pt-9 pb-18 text-[15px] text-muted ${className}`}
+    className={`page-x flex flex-wrap items-center gap-x-10 gap-y-4 pt-9 pb-18 text-support text-muted ${className}`}
   >
     {left}
     {showLinks && (
-      <span className="flex flex-wrap gap-x-7">
+      <span className="flex flex-wrap gap-x-7 text-lg">
         <a href={`mailto:${PERSONAL_INFO.email}`} className="inline-block py-2">
           {PERSONAL_INFO.email}
         </a>
