@@ -97,7 +97,11 @@ function EntryText({ entry, detailId, isActive }: { entry: TimelineEntry; detail
       <span className={`block font-mono text-date uppercase xl:whitespace-nowrap ${isActive ? 'text-link' : 'text-muted'}`}>
         {entry.date}
       </span>
-      <span className="block text-name text-text xl:whitespace-nowrap">{entry.title}</span>
+      <span
+        className={`block text-name text-text xl:whitespace-nowrap ${isActive ? 'underline decoration-link decoration-1 underline-offset-4' : ''}`}
+      >
+        {entry.title}
+      </span>
     </>
   );
   return entry.link ? (
@@ -147,7 +151,14 @@ export const HeroTimeline: React.FC = () => {
             } as React.CSSProperties;
             const markColour = isActive ? 'bg-link' : isLast ? 'bg-rule' : 'bg-muted';
             return (
-              <li key={entry.date} {...activate(i)} data-side={entry.side} className="timeline-entry" style={vars}>
+              <li
+                key={entry.date}
+                {...activate(i)}
+                data-side={entry.side}
+                data-active={isActive || undefined}
+                className="timeline-entry"
+                style={vars}
+              >
                 {Array.isArray(at) ? (
                   <span
                     aria-hidden="true"
@@ -166,7 +177,7 @@ export const HeroTimeline: React.FC = () => {
                     points="0,0 55,100 100,100"
                     fill="none"
                     vectorEffect="non-scaling-stroke"
-                    className={isActive ? 'stroke-link' : 'stroke-rule'}
+                    className={isActive ? 'stroke-link stroke-2' : 'stroke-rule'}
                   />
                 </svg>
                 <div className="timeline-label leading-[1.35]">

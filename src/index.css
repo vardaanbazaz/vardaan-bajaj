@@ -9,8 +9,8 @@
   --color-text: #E7E3D8;
   --color-body: #CFCABD;
   --color-muted: #B5B1A5;
-  --color-link: #C97F5F;
-  --color-link-hover: #E0A184;
+  --color-link: #D59A80;
+  --color-link-hover: #E9BCA7;
   --color-hairline: #3A3733;
   --color-rule: #6B6860;
   /* Border around figures and thumbnails; light mode darkens it so the edge reads on linen */
@@ -62,8 +62,8 @@
   --color-text: #2B2A27;
   --color-body: #2B2A27;
   --color-muted: #51504C;
-  --color-link: #A4573B;
-  --color-link-hover: #7A3E29;
+  --color-link: #7A412D;
+  --color-link-hover: #522A1C;
   --color-hairline: #9F9884;
   --color-rule: #7A786F;
   --color-frame: #A9A599;
@@ -167,6 +167,12 @@
 
 .timeline-bar {
   width: 6px;
+}
+
+/* Shape cue, so the active entry does not depend on colour. The dot stays 6px: 8px would come within
+   2px of the DRDO bar at the smallest layout. */
+.timeline-entry[data-active] .timeline-bar {
+  width: 9px;
 }
 
 .timeline-dot {
